@@ -11,31 +11,57 @@ select:hover {
 }
 
 body {
-  padding: 40px;
-  background-color: rgb(252, 249, 241);
+  padding: 40px 48px 56px;
+  background-color: rgb(246, 245, 241);
+  color: rgb(27, 27, 26);
+  font-family: "Noto Sans KR", system-ui, sans-serif;
 }
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 30px;
+  gap: 8px 24px;
+  margin-bottom: 28px;
+}
+
+.header > h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 .header > p {
-  color: gray;
-  font-size: 12px;
+  color: rgb(95, 94, 88);
+  font-size: 15px;
 }
 
 .main {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.form-area {
+  flex: 1 1 340px;
+  min-width: 0;
+  max-width: 420px;
+}
+
+.list-area {
+  flex: 2 1 520px;
+  min-width: 0;
+  display: flex;
   flex-direction: column;
+  gap: 18px;
+  min-height: 500px;
 }
 
 /* ===== 기록 추가 영역 ===== */
 .add-record {
   width: 100%;
-  max-width: 380px;
   padding: 24px;
   background-color: white;
   border: 1px solid rgb(225, 223, 216);
@@ -102,4 +128,99 @@ body {
 
 .add-record .add-record-button:hover {
   background-color: rgb(40, 78, 40);
+}
+
+/* ===== 통계 영역 ===== */
+.statics {
+  flex: 0 0 auto;
+}
+
+/* ===== 카테고리 영역 ===== */
+.categories {
+  flex: 0 0 auto;
+}
+
+/* ===== 목록 영역 ===== */
+.list {
+  flex: 0 0 auto;
+}
+
+.list-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  background-color: white;
+  border: 1px solid rgb(225, 223, 216);
+  border-radius: 12px;
+}
+
+.item-main {
+  display: flex;
+  flex: 1 1 280px;
+  min-width: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.item-date-category {
+  font-size: 13px;
+  color: rgb(95, 94, 88);
+}
+
+.item-date-category span + span::before {
+  content: " · ";
+}
+
+.item-title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.item-duration {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.item-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.update,
+.delete {
+  height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 14px;
+  background-color: white;
+  border-radius: 8px;
+}
+
+.update {
+  border: 1px solid rgb(189, 186, 176);
+  color: rgb(27, 27, 26);
+}
+
+.delete {
+  border: 1px solid rgb(228, 180, 174);
+  color: rgb(180, 35, 24);
 }
