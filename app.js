@@ -13,4 +13,50 @@ addRecordForm.addEventListener("submit", (e) => {
   };
   records.push(updatedRecord);
   localStorage.setItem("records", JSON.stringify(records));
+  render();
 });
+
+const listItems = document.querySelector(".list-items");
+render();
+
+function createEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text) el.textContent = text;
+  return el;
+}
+
+function render() {
+  listItems.replaceChildren(); // 자식요소 한꺼번에 지우기
+  records.forEach((record) => {
+    const date = createEl("span", "", record.date);
+    const category = createEl("span", "", record.category);
+
+    const itemDateCategory = createEl("p", "item-date-category");
+    itemDateCategory.append(date, category);
+
+    const itemContent = createEl("div", "item-content");
+    const itemTitle = createEl("p", "item-title", record.title);
+    itemContent.append(itemDateCategory, itemTitle);
+
+    const itemDuration = createEl(
+      "div",
+      "item-duration",
+      record.duration + "분",
+    );
+
+    const itemMain = createEl("div", "item-main");
+    itemMain.append(itemContent, itemDuration);
+
+    const updateButton = createEl("button", "update", "수정");
+    const deleteButton = createEl("button", "delete", "삭제");
+
+    const itemButtons = createEl("div", "item-buttons");
+    itemButtons.append(updateButton, deleteButton);
+
+    const item = createEl("li", "item");
+    item.append(itemMain, itemButtons);
+
+    listItems.append(item);
+  });
+}
