@@ -1,14 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>learning-log</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <h1>learning-log</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>learning-log</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>learning-log</h1>
+      <p>오늘 공부한 내용을 기록하고 한눈에 모아 보는 앱</p>
+    </header>
+    <main class="main">
+      <section class="form-area">
+        <section class="add-record">
+          <form action="">
+            <h2>기록 추가</h2>
+            <div class="property-container">
+              <div class="property">
+                <label for="date">날짜</label>
+                <input id="date" name="date" type="date" required />
+              </div>
+              <div class="property">
+                <label for="title">공부한 내용</label>
+                <input id="title" name="title" type="text" required />
+              </div>
+              <div class="property">
+                <label for="category">분류</label>
+                <select id="category" name="category">
+                  <option value="JS">JS</option>
+                  <option value="Git">Git</option>
+                </select>
+              </div>
+              <div class="property">
+                <label for="duration">공부시간(분)</label>
+                <input
+                  id="duration"
+                  name="duration"
+                  required
+                  min="1"
+                  type="number"
+                />
+              </div>
+            </div>
+            <button class="add-record-button" type="submit">기록 추가</button>
+          </form>
+        </section>
+      </section>
+      <section class="list-area">
+        <section class="statics"></section>
+        <section class="categories"></section>
+        <section class="list">
+          <ul class="list-items"></ul>
+        </section>
+      </section>
+    </main>
 
-  <script src="app.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
