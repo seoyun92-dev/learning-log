@@ -2,6 +2,12 @@
 const addRecordForm = document.querySelector(".add-record form");
 const records = JSON.parse(localStorage.getItem("records")) ?? [];
 
+const listItems = document.querySelector(".list-items");
+const dateInput = document.querySelector("#date");
+
+render();
+setDefaultDate();
+
 addRecordForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const formData = new FormData(addRecordForm);
@@ -13,17 +19,25 @@ addRecordForm.addEventListener("submit", (e) => {
   };
   records.push(updatedRecord);
   localStorage.setItem("records", JSON.stringify(records));
+  addRecordForm.reset();
   render();
+  setDefaultDate();
 });
-
-const listItems = document.querySelector(".list-items");
-render();
 
 function createEl(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
   if (text) el.textContent = text;
   return el;
+}
+
+function setDefaultDate() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const date = String(today.getDate()).padStart(2, "0");
+  const formattedToday = `${year}-${month}-${date}`;
+  dateInput.value = formattedToday;
 }
 
 function render() {
