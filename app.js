@@ -5,5 +5,9 @@ addRecordForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const formData = new FormData(addRecordForm);
   const record = Object.fromEntries(formData);
-  console.log(record);
+  const updatedRecord = {
+    id: Date.now(),
+    ...record,
+    duration: Number(record.duration),
+  };
 });
