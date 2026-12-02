@@ -1,5 +1,6 @@
 // learning-log 앱 로직
 const addRecordForm = document.querySelector(".add-record form");
+const records = JSON.parse(localStorage.getItem("records")) ?? [];
 
 addRecordForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -10,4 +11,6 @@ addRecordForm.addEventListener("submit", (e) => {
     ...record,
     duration: Number(record.duration),
   };
+  records.push(updatedRecord);
+  localStorage.setItem("records", JSON.stringify(records));
 });
