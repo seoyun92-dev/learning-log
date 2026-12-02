@@ -1,0 +1,16 @@
+# 의존성
+node_modules/
+
+# 로그
+*.log
+npm-debug.log*
+
+# 환경 변수 (비밀값은 올리지 않는다)
+.env
+.env.*
+
+# 편집기·OS 설정
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
