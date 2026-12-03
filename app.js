@@ -1,6 +1,6 @@
 // learning-log 앱 로직
 const addRecordForm = document.querySelector(".add-record form");
-const records = JSON.parse(localStorage.getItem("records")) ?? [];
+let records = JSON.parse(localStorage.getItem("records")) ?? [];
 
 const listItems = document.querySelector(".list-items");
 const dateInput = document.querySelector("#date");
@@ -18,10 +18,20 @@ addRecordForm.addEventListener("submit", (e) => {
     duration: Number(record.duration),
   };
   records.push(updatedRecord);
-  localStorage.setItem("records", JSON.stringify(records));
+  saveRecords();
   addRecordForm.reset();
   render();
   setDefaultDate();
+});
+
+listItems.addEventListener("click", (e) => {
+  const action = e.target.dataset.action;
+  const id = Number(e.target.dataset.id);
+  if (action === "delete") {
+    records = records.filter((record) => record.id !== id);
+    saveRecords();
+    render();
+  }
 });
 
 function createEl(tag, className, text) {
@@ -69,7 +79,11 @@ function render() {
       itemMain.append(itemContent, itemDuration);
 
       const updateButton = createEl("button", "update", "수정");
+      updateButton.dataset.action = "update";
+      updateButton.dataset.id = record.id;
       const deleteButton = createEl("button", "delete", "삭제");
+      deleteButton.dataset.action = "delete";
+      deleteButton.dataset.id = record.id;
 
       const itemButtons = createEl("div", "item-buttons");
       itemButtons.append(updateButton, deleteButton);
@@ -80,4 +94,8 @@ function render() {
       listItems.append(item);
     });
   }
+}
+
+function saveRecords() {
+  localStorage.setItem("records", JSON.stringify(records));
 }
