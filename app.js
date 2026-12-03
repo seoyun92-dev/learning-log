@@ -12,25 +12,18 @@ setDefaultDate();
 
 addRecordForm.addEventListener("submit", (e) => {
   e.preventDefault();
+  const formData = new FormData(addRecordForm);
+  const formRecord = Object.fromEntries(formData);
+  formRecord.duration = Number(formRecord.duration);
+
   if (!editingId) {
-    const formData = new FormData(addRecordForm);
-    const record = Object.fromEntries(formData);
-    const updatedRecord = {
-      id: Date.now(),
-      ...record,
-      duration: Number(record.duration),
-    };
-    records.push(updatedRecord);
+    records.push({ id: Date.now(), ...formRecord });
   } else {
-    const formData = new FormData(addRecordForm);
-    const updatedRecord = Object.fromEntries(formData);
-    records.map((record) => {
-      if (record.id === Number(editingId)) {
-        record.date = updatedRecord.date;
-        record.title = updatedRecord.title;
-        record.category = updatedRecord.category;
-        record.duration = Number(updatedRecord.duration);
+    records = records.map((record) => {
+      if (record.id === editingId) {
+        return { ...record, ...formRecord };
       }
+      return record;
     });
     editingId = null;
     addRecordButton.textContent = "기록 추가";
@@ -45,7 +38,7 @@ listItems.addEventListener("click", (e) => {
   const action = e.target.dataset.action;
   const id = Number(e.target.dataset.id);
   if (action === "delete") {
-    if (id === Number(editingId)) {
+    if (id === editingId) {
       editingId = null;
       addRecordButton.textContent = "기록 추가";
       addRecordForm.reset();
