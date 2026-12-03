@@ -1,9 +1,11 @@
 // learning-log 앱 로직
 const addRecordForm = document.querySelector(".add-record form");
-const records = JSON.parse(localStorage.getItem("records")) ?? [];
+let records = JSON.parse(localStorage.getItem("records")) ?? [];
+let editingId = null;
 
 const listItems = document.querySelector(".list-items");
 const dateInput = document.querySelector("#date");
+const addRecordButton = document.querySelector(".add-record-button");
 
 render();
 setDefaultDate();
@@ -11,17 +13,49 @@ setDefaultDate();
 addRecordForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const formData = new FormData(addRecordForm);
-  const record = Object.fromEntries(formData);
-  const updatedRecord = {
-    id: Date.now(),
-    ...record,
-    duration: Number(record.duration),
-  };
-  records.push(updatedRecord);
-  localStorage.setItem("records", JSON.stringify(records));
+  const formRecord = Object.fromEntries(formData);
+  formRecord.duration = Number(formRecord.duration);
+
+  if (!editingId) {
+    records.push({ id: Date.now(), ...formRecord });
+  } else {
+    records = records.map((record) => {
+      if (record.id === editingId) {
+        return { ...record, ...formRecord };
+      }
+      return record;
+    });
+    editingId = null;
+    addRecordButton.textContent = "기록 추가";
+  }
+  saveRecords();
   addRecordForm.reset();
   render();
   setDefaultDate();
+});
+
+listItems.addEventListener("click", (e) => {
+  const action = e.target.dataset.action;
+  const id = Number(e.target.dataset.id);
+  if (action === "delete") {
+    if (id === editingId) {
+      editingId = null;
+      addRecordButton.textContent = "기록 추가";
+      addRecordForm.reset();
+      setDefaultDate();
+    }
+    records = records.filter((record) => record.id !== id);
+    saveRecords();
+    render();
+  } else if (action === "update") {
+    const findRecord = records.find((record) => record.id === id);
+    addRecordForm.elements.date.value = findRecord.date;
+    addRecordForm.elements.title.value = findRecord.title;
+    addRecordForm.elements.category.value = findRecord.category;
+    addRecordForm.elements.duration.value = findRecord.duration;
+    editingId = id;
+    addRecordButton.textContent = "수정 완료";
+  }
 });
 
 function createEl(tag, className, text) {
@@ -42,35 +76,50 @@ function setDefaultDate() {
 
 function render() {
   listItems.replaceChildren(); // 자식요소 한꺼번에 지우기
-  records.forEach((record) => {
-    const date = createEl("span", "", record.date);
-    const category = createEl("span", "", record.category);
 
-    const itemDateCategory = createEl("p", "item-date-category");
-    itemDateCategory.append(date, category);
+  if (!records.length) {
+    listItems.append(createEl("li", "", "기록이 존재하지 않습니다."));
+  } else {
+    const copied = [...records];
+    copied.sort((a, b) => b.date.localeCompare(a.date));
+    copied.forEach((record) => {
+      const date = createEl("span", "", record.date);
+      const category = createEl("span", "", record.category);
 
-    const itemContent = createEl("div", "item-content");
-    const itemTitle = createEl("p", "item-title", record.title);
-    itemContent.append(itemDateCategory, itemTitle);
+      const itemDateCategory = createEl("p", "item-date-category");
+      itemDateCategory.append(date, category);
 
-    const itemDuration = createEl(
-      "div",
-      "item-duration",
-      record.duration + "분",
-    );
+      const itemContent = createEl("div", "item-content");
+      const itemTitle = createEl("p", "item-title", record.title);
+      itemContent.append(itemDateCategory, itemTitle);
 
-    const itemMain = createEl("div", "item-main");
-    itemMain.append(itemContent, itemDuration);
+      const itemDuration = createEl(
+        "div",
+        "item-duration",
+        record.duration + "분",
+      );
 
-    const updateButton = createEl("button", "update", "수정");
-    const deleteButton = createEl("button", "delete", "삭제");
+      const itemMain = createEl("div", "item-main");
+      itemMain.append(itemContent, itemDuration);
 
-    const itemButtons = createEl("div", "item-buttons");
-    itemButtons.append(updateButton, deleteButton);
+      const updateButton = createEl("button", "update", "수정");
+      updateButton.dataset.action = "update";
+      updateButton.dataset.id = record.id;
+      const deleteButton = createEl("button", "delete", "삭제");
+      deleteButton.dataset.action = "delete";
+      deleteButton.dataset.id = record.id;
 
-    const item = createEl("li", "item");
-    item.append(itemMain, itemButtons);
+      const itemButtons = createEl("div", "item-buttons");
+      itemButtons.append(updateButton, deleteButton);
 
-    listItems.append(item);
-  });
+      const item = createEl("li", "item");
+      item.append(itemMain, itemButtons);
+
+      listItems.append(item);
+    });
+  }
+}
+
+function saveRecords() {
+  localStorage.setItem("records", JSON.stringify(records));
 }
