@@ -42,35 +42,40 @@ function setDefaultDate() {
 
 function render() {
   listItems.replaceChildren(); // 자식요소 한꺼번에 지우기
-  records.forEach((record) => {
-    const date = createEl("span", "", record.date);
-    const category = createEl("span", "", record.category);
 
-    const itemDateCategory = createEl("p", "item-date-category");
-    itemDateCategory.append(date, category);
+  if (!records.length) {
+    listItems.append(createEl("li", "", "기록이 존재하지 않습니다."));
+  } else {
+    records.forEach((record) => {
+      const date = createEl("span", "", record.date);
+      const category = createEl("span", "", record.category);
 
-    const itemContent = createEl("div", "item-content");
-    const itemTitle = createEl("p", "item-title", record.title);
-    itemContent.append(itemDateCategory, itemTitle);
+      const itemDateCategory = createEl("p", "item-date-category");
+      itemDateCategory.append(date, category);
 
-    const itemDuration = createEl(
-      "div",
-      "item-duration",
-      record.duration + "분",
-    );
+      const itemContent = createEl("div", "item-content");
+      const itemTitle = createEl("p", "item-title", record.title);
+      itemContent.append(itemDateCategory, itemTitle);
 
-    const itemMain = createEl("div", "item-main");
-    itemMain.append(itemContent, itemDuration);
+      const itemDuration = createEl(
+        "div",
+        "item-duration",
+        record.duration + "분",
+      );
 
-    const updateButton = createEl("button", "update", "수정");
-    const deleteButton = createEl("button", "delete", "삭제");
+      const itemMain = createEl("div", "item-main");
+      itemMain.append(itemContent, itemDuration);
 
-    const itemButtons = createEl("div", "item-buttons");
-    itemButtons.append(updateButton, deleteButton);
+      const updateButton = createEl("button", "update", "수정");
+      const deleteButton = createEl("button", "delete", "삭제");
 
-    const item = createEl("li", "item");
-    item.append(itemMain, itemButtons);
+      const itemButtons = createEl("div", "item-buttons");
+      itemButtons.append(updateButton, deleteButton);
 
-    listItems.append(item);
-  });
+      const item = createEl("li", "item");
+      item.append(itemMain, itemButtons);
+
+      listItems.append(item);
+    });
+  }
 }
