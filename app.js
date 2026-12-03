@@ -1,23 +1,40 @@
 // learning-log 앱 로직
 const addRecordForm = document.querySelector(".add-record form");
 let records = JSON.parse(localStorage.getItem("records")) ?? [];
+let editingId = null;
 
 const listItems = document.querySelector(".list-items");
 const dateInput = document.querySelector("#date");
+const addRecordButton = document.querySelector(".add-record-button");
 
 render();
 setDefaultDate();
 
 addRecordForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const formData = new FormData(addRecordForm);
-  const record = Object.fromEntries(formData);
-  const updatedRecord = {
-    id: Date.now(),
-    ...record,
-    duration: Number(record.duration),
-  };
-  records.push(updatedRecord);
+  if (!editingId) {
+    const formData = new FormData(addRecordForm);
+    const record = Object.fromEntries(formData);
+    const updatedRecord = {
+      id: Date.now(),
+      ...record,
+      duration: Number(record.duration),
+    };
+    records.push(updatedRecord);
+  } else {
+    const formData = new FormData(addRecordForm);
+    const updatedRecord = Object.fromEntries(formData);
+    records.map((record) => {
+      if (record.id === Number(editingId)) {
+        record.date = updatedRecord.date;
+        record.title = updatedRecord.title;
+        record.category = updatedRecord.category;
+        record.duration = Number(updatedRecord.duration);
+      }
+    });
+    editingId = null;
+    addRecordButton.textContent = "기록 추가";
+  }
   saveRecords();
   addRecordForm.reset();
   render();
@@ -28,9 +45,23 @@ listItems.addEventListener("click", (e) => {
   const action = e.target.dataset.action;
   const id = Number(e.target.dataset.id);
   if (action === "delete") {
+    if (id === Number(editingId)) {
+      editingId = null;
+      addRecordButton.textContent = "기록 추가";
+      addRecordForm.reset();
+      setDefaultDate();
+    }
     records = records.filter((record) => record.id !== id);
     saveRecords();
     render();
+  } else if (action === "update") {
+    const findRecord = records.find((record) => record.id === id);
+    addRecordForm.elements.date.value = findRecord.date;
+    addRecordForm.elements.title.value = findRecord.title;
+    addRecordForm.elements.category.value = findRecord.category;
+    addRecordForm.elements.duration.value = findRecord.duration;
+    editingId = id;
+    addRecordButton.textContent = "수정 완료";
   }
 });
 
