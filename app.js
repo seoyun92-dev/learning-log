@@ -46,7 +46,9 @@ function render() {
   if (!records.length) {
     listItems.append(createEl("li", "", "기록이 존재하지 않습니다."));
   } else {
-    records.forEach((record) => {
+    const copied = [...records];
+    copied.sort((a, b) => b.date.localeCompare(a.date));
+    copied.forEach((record) => {
       const date = createEl("span", "", record.date);
       const category = createEl("span", "", record.category);
 
