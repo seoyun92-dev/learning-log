@@ -11,7 +11,7 @@ select:hover {
 }
 
 body {
-  padding: 40px 48px 56px;
+  padding: 48px 32px;
   background-color: rgb(246, 245, 241);
   color: rgb(27, 27, 26);
   font-family: "Noto Sans KR", system-ui, sans-serif;
@@ -23,40 +23,43 @@ body {
   justify-content: space-between;
   align-items: baseline;
   gap: 8px 24px;
-  margin-bottom: 28px;
+  max-width: 1040px;
+  margin: 0 auto 28px;
 }
 
 .header > h1 {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.5px;
 }
 
 .header > p {
-  color: rgb(95, 94, 88);
-  font-size: 15px;
+  color: rgb(102, 101, 95);
+  font-size: 14px;
 }
 
 .main {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 28px;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* 합계와 폼·목록이 같은 1:2 격자를 써서 시작선이 맞음 */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: start;
 }
 
 .form-area {
-  flex: 1 1 340px;
   min-width: 0;
-  max-width: 420px;
 }
 
 .list-area {
-  flex: 2 1 520px;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-height: 500px;
 }
 
 /* ===== 기록 추가 영역 ===== */
@@ -64,8 +67,8 @@ body {
   width: 100%;
   padding: 24px;
   background-color: white;
-  border: 1px solid rgb(225, 223, 216);
-  border-radius: 12px;
+  border: 1px solid rgb(230, 228, 221);
+  border-radius: 16px;
 }
 
 .add-record form {
@@ -75,19 +78,25 @@ body {
 }
 
 .add-record h2 {
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .add-record .property-container {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 12px;
+}
+
+/* 날짜·공부한 내용은 한 줄 전체, 분류·시간은 나란히 */
+.add-record .property:nth-child(-n + 2) {
+  grid-column: 1 / -1;
 }
 
 .add-record .property {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .add-record .property > label {
@@ -104,8 +113,8 @@ body {
   font-size: 15px;
   color: inherit;
   background-color: white;
-  border: 1px solid rgb(189, 186, 176);
-  border-radius: 8px;
+  border: 1px solid rgb(213, 210, 201);
+  border-radius: 10px;
 }
 
 .add-record input:focus,
@@ -132,36 +141,131 @@ body {
 
 /* ===== 통계 영역 ===== */
 .statics {
-  flex: 0 0 auto;
+  align-items: stretch;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgb(230, 228, 221);
+}
+
+.period-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 16px;
+  padding: 22px 24px 22px 25px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label,
+.stat-sub {
+  font-size: 13px;
+  color: rgb(102, 101, 95);
+}
+
+.stat-sub {
+  font-size: 12px;
+}
+
+.stat-value {
+  margin-right: 2px;
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+
+.category-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px 22px 21px;
+}
+
+.category-bars {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category-bar {
+  display: grid;
+  grid-template-columns: 64px 1fr 56px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.category-bar .track {
+  height: 8px;
+  overflow: hidden;
+  background-color: rgb(238, 236, 230);
+  border-radius: 4px;
+}
+
+.category-bar .fill {
+  display: block;
+  height: 100%;
+  background-color: rgb(53, 100, 53);
+  border-radius: 4px;
+}
+
+.category-bar .value {
+  text-align: right;
+  font-weight: 500;
 }
 
 /* ===== 카테고리 영역 ===== */
 .categories {
-  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.category-chip {
+  flex: none;
+  height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(27, 27, 26);
+  background-color: white;
+  border: 1px solid rgb(213, 210, 201);
+  border-radius: 22px;
+}
+
+.category-chip[aria-pressed="true"] {
+  color: white;
+  background-color: rgb(53, 100, 53);
+  border-color: rgb(53, 100, 53);
 }
 
 /* ===== 목록 영역 ===== */
-.list {
-  flex: 0 0 auto;
-}
-
 .list-items {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  background-color: white;
+  border: 1px solid rgb(230, 228, 221);
+  border-radius: 16px;
+}
+
+.list-items > li {
+  padding: 14px 20px;
+}
+
+.list-items > li + li {
+  border-top: 1px solid rgb(238, 236, 230);
 }
 
 .item {
-  padding: 16px 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px 16px;
-  background-color: white;
-  border: 1px solid rgb(225, 223, 216);
-  border-radius: 12px;
+  gap: 8px 16px;
 }
 
 .item-main {
@@ -173,16 +277,17 @@ body {
   gap: 16px;
 }
 
+/* 마크업 순서는 그대로 두고 제목이 위에 보이게 */
 .item-content {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-direction: column-reverse;
+  gap: 3px;
   min-width: 0;
 }
 
 .item-date-category {
-  font-size: 13px;
-  color: rgb(95, 94, 88);
+  font-size: 12px;
+  color: rgb(102, 101, 95);
 }
 
 .item-date-category span + span::before {
@@ -190,37 +295,73 @@ body {
 }
 
 .item-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
 }
 
 .item-duration {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .item-buttons {
   display: flex;
-  gap: 8px;
+  margin-left: auto;
 }
 
 .update,
 .delete {
   height: 44px;
-  padding: 0 16px;
+  padding: 0 10px;
   font: inherit;
-  font-size: 14px;
-  background-color: white;
-  border-radius: 8px;
+  font-size: 13px;
+  background: transparent;
+  border: none;
 }
 
 .update {
-  border: 1px solid rgb(189, 186, 176);
-  color: rgb(27, 27, 26);
+  color: rgb(85, 84, 78);
 }
 
 .delete {
-  border: 1px solid rgb(228, 180, 174);
   color: rgb(180, 35, 24);
+}
+
+/* ===== 모바일 ===== */
+@media (max-width: 760px) {
+  body {
+    padding: 28px 16px 40px;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .statics {
+    gap: 0;
+  }
+
+  .add-record {
+    padding: 20px;
+  }
+
+  .period-totals {
+    padding: 20px 20px 20px 21px;
+  }
+
+  .category-totals {
+    padding: 18px 20px 20px 21px;
+    border-top: 1px solid rgb(238, 236, 230);
+  }
+
+  .list-items > li.item {
+    row-gap: 0;
+    padding-bottom: 4px;
+  }
+
+  .item-main {
+    flex-basis: 100%;
+  }
 }
