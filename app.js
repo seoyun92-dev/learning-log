@@ -87,10 +87,22 @@ function render() {
   listItems.replaceChildren(); // 자식요소 한꺼번에 지우기
   categoryList.replaceChildren(); // 자식요소 한꺼번에 지우기
 
-  if (!records.length) {
+  if (
+    selectedCategory !== "전체" &&
+    !getCategories().includes(selectedCategory)
+  ) {
+    selectedCategory = "전체";
+  }
+
+  const visibleRecords =
+    selectedCategory === "전체"
+      ? records
+      : records.filter((record) => record.category === selectedCategory);
+
+  if (!visibleRecords.length) {
     listItems.append(createEl("li", "", "기록이 존재하지 않습니다."));
   } else {
-    const copied = [...records];
+    const copied = [...visibleRecords];
     copied.sort((a, b) => b.date.localeCompare(a.date));
     copied.forEach((record) => {
       const date = createEl("span", "", record.date);
