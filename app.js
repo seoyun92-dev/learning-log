@@ -10,6 +10,8 @@ const addRecordButton = document.querySelector(".add-record-button");
 const categoryList = document.querySelector(".categories");
 const todayTotal = document.querySelector("#today-total");
 const weekTotal = document.querySelector("#week-total");
+const todayRange = document.querySelector("#today-range");
+const weekRange = document.querySelector("#week-range");
 
 render();
 setDefaultDate();
@@ -193,6 +195,8 @@ function renderTotals(list) {
     (record) => record.date >= monday && record.date <= today,
   );
   weekTotal.textContent = getTotalDuration(weekRecords);
+  todayRange.textContent = today;
+  weekRange.textContent = `${monday} ~ ${today}`;
 }
 
 function getMonday(date) {
