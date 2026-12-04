@@ -92,7 +92,7 @@ function formatDate(date) {
 function render() {
   if (
     selectedCategory !== "전체" &&
-    !getCategories().includes(selectedCategory)
+    !getCategories(records).includes(selectedCategory)
   ) {
     selectedCategory = "전체";
   }
@@ -107,15 +107,15 @@ function saveRecords() {
   localStorage.setItem("records", JSON.stringify(records));
 }
 
-function getCategories() {
-  const categories = new Set(records.map((record) => record.category));
+function getCategories(list) {
+  const categories = new Set(list.map((record) => record.category));
   return [...categories];
 }
 
 function renderCategories() {
   categoryList.replaceChildren(); // 자식요소 한꺼번에 지우기
 
-  const categories = getCategories();
+  const categories = getCategories(records);
   addCategoryChip("전체");
   categories.forEach((category) => {
     addCategoryChip(category);
@@ -204,4 +204,14 @@ function getMonday(date) {
   const monday = new Date(date); // 원본을 안 건드리게 복사
   monday.setDate(monday.getDate() - daysAgo);
   return monday;
+}
+
+function getCategoryTotals(list) {
+  return getCategories(list).map((category) => {
+    const categoryRecords = list.filter(
+      (record) => record.category === category,
+    );
+    const categoryTotal = getTotalDuration(categoryRecords);
+    return { category, total: categoryTotal };
+  });
 }
