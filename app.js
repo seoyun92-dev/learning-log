@@ -6,6 +6,7 @@ let editingId = null;
 const listItems = document.querySelector(".list-items");
 const dateInput = document.querySelector("#date");
 const addRecordButton = document.querySelector(".add-record-button");
+const categoryList = document.querySelector(".categories");
 
 render();
 setDefaultDate();
@@ -76,6 +77,7 @@ function setDefaultDate() {
 
 function render() {
   listItems.replaceChildren(); // 자식요소 한꺼번에 지우기
+  categoryList.replaceChildren(); // 자식요소 한꺼번에 지우기
 
   if (!records.length) {
     listItems.append(createEl("li", "", "기록이 존재하지 않습니다."));
@@ -118,8 +120,25 @@ function render() {
       listItems.append(item);
     });
   }
+  renderCategories();
 }
 
 function saveRecords() {
   localStorage.setItem("records", JSON.stringify(records));
+}
+
+function getCategories() {
+  const categories = new Set(records.map((record) => record.category));
+  return [...categories];
+}
+
+function renderCategories() {
+  const categories = getCategories();
+  const allCategoriesButton = createEl("button", "category-chip", "전체");
+  allCategoriesButton.ariaPressed = true;
+  categoryList.append(allCategoriesButton);
+  categories.forEach((category) => {
+    const element = createEl("button", "category-chip", category);
+    categoryList.append(element);
+  });
 }
