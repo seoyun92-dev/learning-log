@@ -12,6 +12,7 @@ const todayTotal = document.querySelector("#today-total");
 const weekTotal = document.querySelector("#week-total");
 const todayRange = document.querySelector("#today-range");
 const weekRange = document.querySelector("#week-range");
+const categoryBars = document.querySelector(".category-bars");
 
 render();
 setDefaultDate();
@@ -101,6 +102,7 @@ function render() {
   renderTotals(visibleRecords);
   renderList(visibleRecords);
   renderCategories();
+  renderCategoryBars(visibleRecords);
 }
 
 function saveRecords() {
@@ -213,5 +215,25 @@ function getCategoryTotals(list) {
     );
     const categoryTotal = getTotalDuration(categoryRecords);
     return { category, total: categoryTotal };
+  });
+}
+
+function renderCategoryBars(list) {
+  categoryBars.replaceChildren(); // 자식요소 한꺼번에 지우기
+  const categoryTotals = getCategoryTotals(list);
+  const maxTotal = Math.max(
+    ...categoryTotals.map((categoryTotal) => categoryTotal.total),
+  );
+
+  categoryTotals.forEach((categoryTotal) => {
+    const categoryBar = createEl("li", "category-bar");
+    const categoryTitle = createEl("span", "", categoryTotal.category);
+    const track = createEl("span", "track");
+    const fill = createEl("span", "fill");
+    fill.style.width = (categoryTotal.total / maxTotal) * 100 + "%";
+    track.append(fill);
+    const value = createEl("span", "value", categoryTotal.total + "분");
+    categoryBar.append(categoryTitle, track, value);
+    categoryBars.append(categoryBar);
   });
 }
