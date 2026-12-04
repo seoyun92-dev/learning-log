@@ -2,6 +2,7 @@
 const addRecordForm = document.querySelector(".add-record form");
 let records = JSON.parse(localStorage.getItem("records")) ?? [];
 let editingId = null;
+let selectedCategory = "전체";
 
 const listItems = document.querySelector(".list-items");
 const dateInput = document.querySelector("#date");
@@ -134,11 +135,14 @@ function getCategories() {
 
 function renderCategories() {
   const categories = getCategories();
-  const allCategoriesButton = createEl("button", "category-chip", "전체");
-  allCategoriesButton.ariaPressed = true;
-  categoryList.append(allCategoriesButton);
+  addCategoryChip("전체");
   categories.forEach((category) => {
-    const element = createEl("button", "category-chip", category);
-    categoryList.append(element);
+    addCategoryChip(category);
   });
+}
+
+function addCategoryChip(name) {
+  const chip = createEl("button", "category-chip", name);
+  chip.ariaPressed = selectedCategory === name;
+  categoryList.append(chip);
 }
