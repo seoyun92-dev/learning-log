@@ -8,6 +8,7 @@ const listItems = document.querySelector(".list-items");
 const dateInput = document.querySelector("#date");
 const addRecordButton = document.querySelector(".add-record-button");
 const categoryList = document.querySelector(".categories");
+const todayTotal = document.querySelector("#today-total");
 
 render();
 setDefaultDate();
@@ -94,6 +95,7 @@ function render() {
   }
 
   const visibleRecords = getVisibleRecords();
+  renderTotals(visibleRecords);
   renderList(visibleRecords);
   renderCategories();
 }
@@ -178,4 +180,10 @@ function renderList(list) {
       listItems.append(item);
     });
   }
+}
+
+function renderTotals(list) {
+  const today = formatDate(new Date());
+  const todayRecords = list.filter((record) => record.date === today);
+  todayTotal.textContent = getTotalDuration(todayRecords);
 }
