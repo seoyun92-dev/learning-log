@@ -75,12 +75,14 @@ function createEl(tag, className, text) {
 }
 
 function setDefaultDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const date = String(today.getDate()).padStart(2, "0");
-  const formattedToday = `${year}-${month}-${date}`;
-  dateInput.value = formattedToday;
+  dateInput.value = formatDate(new Date());
+}
+
+function formatDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 function render() {
@@ -168,4 +170,8 @@ function getVisibleRecords() {
   return selectedCategory === "전체"
     ? records
     : records.filter((record) => record.category === selectedCategory);
+}
+
+function getTotalDuration(list) {
+  return list.reduce((sum, record) => sum + record.duration, 0);
 }
