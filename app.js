@@ -9,6 +9,7 @@ const dateInput = document.querySelector("#date");
 const addRecordButton = document.querySelector(".add-record-button");
 const categoryList = document.querySelector(".categories");
 const todayTotal = document.querySelector("#today-total");
+const weekTotal = document.querySelector("#week-total");
 
 render();
 setDefaultDate();
@@ -186,4 +187,17 @@ function renderTotals(list) {
   const today = formatDate(new Date());
   const todayRecords = list.filter((record) => record.date === today);
   todayTotal.textContent = getTotalDuration(todayRecords);
+
+  const monday = formatDate(getMonday(new Date()));
+  const weekRecords = list.filter(
+    (record) => record.date >= monday && record.date <= today,
+  );
+  weekTotal.textContent = getTotalDuration(weekRecords);
+}
+
+function getMonday(date) {
+  const daysAgo = date.getDay() === 0 ? 6 : date.getDay() - 1;
+  const monday = new Date(date); // 원본을 안 건드리게 복사
+  monday.setDate(monday.getDate() - daysAgo);
+  return monday;
 }
