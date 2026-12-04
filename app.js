@@ -94,10 +94,7 @@ function render() {
     selectedCategory = "전체";
   }
 
-  const visibleRecords =
-    selectedCategory === "전체"
-      ? records
-      : records.filter((record) => record.category === selectedCategory);
+  const visibleRecords = getVisibleRecords();
 
   if (!visibleRecords.length) {
     listItems.append(createEl("li", "", "기록이 존재하지 않습니다."));
@@ -165,4 +162,10 @@ function addCategoryChip(name) {
   chip.ariaPressed = selectedCategory === name;
   chip.dataset.category = name;
   categoryList.append(chip);
+}
+
+function getVisibleRecords() {
+  return selectedCategory === "전체"
+    ? records
+    : records.filter((record) => record.category === selectedCategory);
 }
