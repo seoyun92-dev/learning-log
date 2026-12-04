@@ -60,6 +60,13 @@ listItems.addEventListener("click", (e) => {
   }
 });
 
+categoryList.addEventListener("click", (e) => {
+  const category = e.target.dataset.category;
+  if (!category) return;
+  selectedCategory = category;
+  render();
+});
+
 function createEl(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -144,5 +151,6 @@ function renderCategories() {
 function addCategoryChip(name) {
   const chip = createEl("button", "category-chip", name);
   chip.ariaPressed = selectedCategory === name;
+  chip.dataset.category = name;
   categoryList.append(chip);
 }
