@@ -86,9 +86,6 @@ function formatDate(date) {
 }
 
 function render() {
-  listItems.replaceChildren(); // 자식요소 한꺼번에 지우기
-  categoryList.replaceChildren(); // 자식요소 한꺼번에 지우기
-
   if (
     selectedCategory !== "전체" &&
     !getCategories().includes(selectedCategory)
@@ -97,11 +94,53 @@ function render() {
   }
 
   const visibleRecords = getVisibleRecords();
+  renderList(visibleRecords);
+  renderCategories();
+}
 
-  if (!visibleRecords.length) {
+function saveRecords() {
+  localStorage.setItem("records", JSON.stringify(records));
+}
+
+function getCategories() {
+  const categories = new Set(records.map((record) => record.category));
+  return [...categories];
+}
+
+function renderCategories() {
+  categoryList.replaceChildren(); // 자식요소 한꺼번에 지우기
+
+  const categories = getCategories();
+  addCategoryChip("전체");
+  categories.forEach((category) => {
+    addCategoryChip(category);
+  });
+}
+
+function addCategoryChip(name) {
+  const chip = createEl("button", "category-chip", name);
+  chip.ariaPressed = selectedCategory === name;
+  chip.dataset.category = name;
+  categoryList.append(chip);
+}
+
+function getVisibleRecords() {
+  return selectedCategory === "전체"
+    ? records
+    : records.filter((record) => record.category === selectedCategory);
+}
+
+function getTotalDuration(list) {
+  return list.reduce((sum, record) => sum + record.duration, 0);
+}
+
+function renderList(list) {
+  listItems.replaceChildren(); // 자식요소 한꺼번에 지우기
+
+  if (!list.length) {
     listItems.append(createEl("li", "", "기록이 존재하지 않습니다."));
   } else {
-    const copied = [...visibleRecords];
+    const copied = [...list];
     copied.sort((a, b) => b.date.localeCompare(a.date));
     copied.forEach((record) => {
       const date = createEl("span", "", record.date);
@@ -139,39 +178,4 @@ function render() {
       listItems.append(item);
     });
   }
-  renderCategories();
-}
-
-function saveRecords() {
-  localStorage.setItem("records", JSON.stringify(records));
-}
-
-function getCategories() {
-  const categories = new Set(records.map((record) => record.category));
-  return [...categories];
-}
-
-function renderCategories() {
-  const categories = getCategories();
-  addCategoryChip("전체");
-  categories.forEach((category) => {
-    addCategoryChip(category);
-  });
-}
-
-function addCategoryChip(name) {
-  const chip = createEl("button", "category-chip", name);
-  chip.ariaPressed = selectedCategory === name;
-  chip.dataset.category = name;
-  categoryList.append(chip);
-}
-
-function getVisibleRecords() {
-  return selectedCategory === "전체"
-    ? records
-    : records.filter((record) => record.category === selectedCategory);
-}
-
-function getTotalDuration(list) {
-  return list.reduce((sum, record) => sum + record.duration, 0);
 }
