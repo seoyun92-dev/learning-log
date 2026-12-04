@@ -277,10 +277,9 @@ body {
   gap: 16px;
 }
 
-/* 마크업 순서는 그대로 두고 제목이 위에 보이게 */
 .item-content {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   gap: 3px;
   min-width: 0;
 }

@@ -2,10 +2,17 @@
 const addRecordForm = document.querySelector(".add-record form");
 let records = JSON.parse(localStorage.getItem("records")) ?? [];
 let editingId = null;
+let selectedCategory = "전체";
 
 const listItems = document.querySelector(".list-items");
 const dateInput = document.querySelector("#date");
 const addRecordButton = document.querySelector(".add-record-button");
+const categoryList = document.querySelector(".categories");
+const todayTotal = document.querySelector("#today-total");
+const weekTotal = document.querySelector("#week-total");
+const todayRange = document.querySelector("#today-range");
+const weekRange = document.querySelector("#week-range");
+const categoryBars = document.querySelector(".category-bars");
 
 render();
 setDefaultDate();
@@ -58,6 +65,13 @@ listItems.addEventListener("click", (e) => {
   }
 });
 
+categoryList.addEventListener("click", (e) => {
+  const category = e.target.dataset.category;
+  if (!category) return;
+  selectedCategory = category;
+  render();
+});
+
 function createEl(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -66,21 +80,74 @@ function createEl(tag, className, text) {
 }
 
 function setDefaultDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const date = String(today.getDate()).padStart(2, "0");
-  const formattedToday = `${year}-${month}-${date}`;
-  dateInput.value = formattedToday;
+  dateInput.value = formatDate(new Date());
+}
+
+function formatDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 function render() {
+  if (
+    selectedCategory !== "전체" &&
+    !getCategories(records).includes(selectedCategory)
+  ) {
+    selectedCategory = "전체";
+  }
+
+  const visibleRecords = getVisibleRecords();
+  renderTotals(visibleRecords);
+  renderList(visibleRecords);
+  renderCategories();
+  renderCategoryBars(visibleRecords);
+}
+
+function saveRecords() {
+  localStorage.setItem("records", JSON.stringify(records));
+}
+
+function getCategories(list) {
+  const categories = new Set(list.map((record) => record.category));
+  return [...categories];
+}
+
+function renderCategories() {
+  categoryList.replaceChildren(); // 자식요소 한꺼번에 지우기
+
+  const categories = getCategories(records);
+  addCategoryChip("전체");
+  categories.forEach((category) => {
+    addCategoryChip(category);
+  });
+}
+
+function addCategoryChip(name) {
+  const chip = createEl("button", "category-chip", name);
+  chip.ariaPressed = selectedCategory === name;
+  chip.dataset.category = name;
+  categoryList.append(chip);
+}
+
+function getVisibleRecords() {
+  return selectedCategory === "전체"
+    ? records
+    : records.filter((record) => record.category === selectedCategory);
+}
+
+function getTotalDuration(list) {
+  return list.reduce((sum, record) => sum + record.duration, 0);
+}
+
+function renderList(list) {
   listItems.replaceChildren(); // 자식요소 한꺼번에 지우기
 
-  if (!records.length) {
+  if (!list.length) {
     listItems.append(createEl("li", "", "기록이 존재하지 않습니다."));
   } else {
-    const copied = [...records];
+    const copied = [...list];
     copied.sort((a, b) => b.date.localeCompare(a.date));
     copied.forEach((record) => {
       const date = createEl("span", "", record.date);
@@ -120,6 +187,53 @@ function render() {
   }
 }
 
-function saveRecords() {
-  localStorage.setItem("records", JSON.stringify(records));
+function renderTotals(list) {
+  const today = formatDate(new Date());
+  const todayRecords = list.filter((record) => record.date === today);
+  todayTotal.textContent = getTotalDuration(todayRecords);
+
+  const monday = formatDate(getMonday(new Date()));
+  const weekRecords = list.filter(
+    (record) => record.date >= monday && record.date <= today,
+  );
+  weekTotal.textContent = getTotalDuration(weekRecords);
+  todayRange.textContent = today;
+  weekRange.textContent = `${monday} ~ ${today}`;
+}
+
+function getMonday(date) {
+  const daysAgo = date.getDay() === 0 ? 6 : date.getDay() - 1;
+  const monday = new Date(date); // 원본을 안 건드리게 복사
+  monday.setDate(monday.getDate() - daysAgo);
+  return monday;
+}
+
+function getCategoryTotals(list) {
+  return getCategories(list).map((category) => {
+    const categoryRecords = list.filter(
+      (record) => record.category === category,
+    );
+    const categoryTotal = getTotalDuration(categoryRecords);
+    return { category, total: categoryTotal };
+  });
+}
+
+function renderCategoryBars(list) {
+  categoryBars.replaceChildren(); // 자식요소 한꺼번에 지우기
+  const categoryTotals = getCategoryTotals(list);
+  const maxTotal = Math.max(
+    ...categoryTotals.map((categoryTotal) => categoryTotal.total),
+  );
+
+  categoryTotals.forEach((categoryTotal) => {
+    const categoryBar = createEl("li", "category-bar");
+    const categoryTitle = createEl("span", "", categoryTotal.category);
+    const track = createEl("span", "track");
+    const fill = createEl("span", "fill");
+    fill.style.width = (categoryTotal.total / maxTotal) * 100 + "%";
+    track.append(fill);
+    const value = createEl("span", "value", categoryTotal.total + "분");
+    categoryBar.append(categoryTitle, track, value);
+    categoryBars.append(categoryBar);
+  });
 }
