@@ -12,48 +12,76 @@
       <p>오늘 공부한 내용을 기록하고 한눈에 모아 보는 앱</p>
     </header>
     <main class="main">
-      <section class="form-area">
-        <section class="add-record">
-          <form action="">
-            <h2>기록 추가</h2>
-            <div class="property-container">
-              <div class="property">
-                <label for="date">날짜</label>
-                <input id="date" name="date" type="date" required />
-              </div>
-              <div class="property">
-                <label for="title">공부한 내용</label>
-                <input id="title" name="title" type="text" required />
-              </div>
-              <div class="property">
-                <label for="category">분류</label>
-                <select id="category" name="category">
-                  <option value="JS">JS</option>
-                  <option value="Git">Git</option>
-                </select>
-              </div>
-              <div class="property">
-                <label for="duration">공부시간(분)</label>
-                <input
-                  id="duration"
-                  name="duration"
-                  required
-                  min="1"
-                  type="number"
-                />
-              </div>
-            </div>
-            <button class="add-record-button" type="submit">기록 추가</button>
-          </form>
-        </section>
+      <section class="categories">
+        <button type="button" class="category-chip" aria-pressed="true">전체</button>
       </section>
-      <section class="list-area">
-        <section class="statics"></section>
-        <section class="categories"></section>
-        <section class="list">
-          <ul class="list-items"></ul>
-        </section>
+      <section class="statics columns">
+        <div class="period-totals">
+          <div class="stat">
+            <span class="stat-label">오늘</span>
+            <span><strong class="stat-value" id="today-total">0</strong>분</span>
+            <span class="stat-sub" id="today-range">-</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">이번 주</span>
+            <span><strong class="stat-value" id="week-total">0</strong>분</span>
+            <span class="stat-sub" id="week-range">-</span>
+          </div>
+        </div>
+        <div class="category-totals">
+          <span class="stat-label">분류별 합계</span>
+          <!-- 항목 구조 (막대 길이는 fill의 width %)
+            <li class="category-bar">
+              <span>분류명</span>
+              <span class="track"><span class="fill" style="width: 50%"></span></span>
+              <span class="value">0분</span>
+            </li>
+          -->
+          <ul class="category-bars"></ul>
+        </div>
       </section>
+      <div class="columns">
+        <section class="form-area">
+          <section class="add-record">
+            <form action="">
+              <h2>기록 추가</h2>
+              <div class="property-container">
+                <div class="property">
+                  <label for="date">날짜</label>
+                  <input id="date" name="date" type="date" required />
+                </div>
+                <div class="property">
+                  <label for="title">공부한 내용</label>
+                  <input id="title" name="title" type="text" required />
+                </div>
+                <div class="property">
+                  <label for="category">분류</label>
+                  <select id="category" name="category">
+                    <option value="JS">JS</option>
+                    <option value="Git">Git</option>
+                  </select>
+                </div>
+                <div class="property">
+                  <label for="duration">공부시간(분)</label>
+                  <input
+                    id="duration"
+                    name="duration"
+                    required
+                    min="1"
+                    type="number"
+                  />
+                </div>
+              </div>
+              <button class="add-record-button" type="submit">기록 추가</button>
+            </form>
+          </section>
+        </section>
+        <section class="list-area">
+          <section class="list">
+            <ul class="list-items"></ul>
+          </section>
+        </section>
+      </div>
     </main>
 
     <script src="app.js"></script>
