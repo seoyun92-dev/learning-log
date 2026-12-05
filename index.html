@@ -40,7 +40,7 @@
       <div class="columns">
         <section class="form-area">
           <section class="add-record">
-            <form action="">
+            <form action="" novalidate>
               <h2>기록 추가</h2>
               <div class="property-container">
                 <div class="property">
@@ -60,15 +60,10 @@
                 </div>
                 <div class="property">
                   <label for="duration">공부시간(분)</label>
-                  <input
-                    id="duration"
-                    name="duration"
-                    required
-                    min="1"
-                    type="number"
-                  />
+                  <input id="duration" name="duration" type="number" />
                 </div>
               </div>
+              <p class="validation-note"></p>
               <button class="add-record-button" type="submit">기록 추가</button>
             </form>
           </section>

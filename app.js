@@ -13,6 +13,7 @@ const weekTotal = document.querySelector("#week-total");
 const todayRange = document.querySelector("#today-range");
 const weekRange = document.querySelector("#week-range");
 const categoryBars = document.querySelector(".category-bars");
+const validationNote = document.querySelector(".validation-note");
 
 render();
 setDefaultDate();
@@ -22,6 +23,11 @@ addRecordForm.addEventListener("submit", (e) => {
   const formData = new FormData(addRecordForm);
   const formRecord = Object.fromEntries(formData);
   formRecord.duration = Number(formRecord.duration);
+
+  const error = inputValidation(formRecord);
+  validationNote.textContent = error;
+
+  if (error) return;
 
   if (!editingId) {
     records.push({ id: Date.now(), ...formRecord });
@@ -48,6 +54,7 @@ listItems.addEventListener("click", (e) => {
     if (id === editingId) {
       editingId = null;
       addRecordButton.textContent = "기록 추가";
+      validationNote.textContent = "";
       addRecordForm.reset();
       setDefaultDate();
     }
@@ -62,6 +69,7 @@ listItems.addEventListener("click", (e) => {
     addRecordForm.elements.duration.value = findRecord.duration;
     editingId = id;
     addRecordButton.textContent = "수정 완료";
+    validationNote.textContent = "";
   }
 });
 
@@ -236,4 +244,14 @@ function renderCategoryBars(list) {
     categoryBar.append(categoryTitle, track, value);
     categoryBars.append(categoryBar);
   });
+}
+
+function inputValidation(record) {
+  if (!record.date) return "날짜를 선택해 주세요.";
+  if (record.date > formatDate(new Date()))
+    return "오늘까지의 날짜만 선택할 수 있어요.";
+  if (record.title.trim() === "") return "공부한 내용을 입력해 주세요.";
+  if (record.duration < 1 || !Number.isInteger(record.duration))
+    return "공부 시간은 1분 이상의 정수로 입력해 주세요.";
+  return "";
 }
