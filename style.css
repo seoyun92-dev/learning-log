@@ -139,6 +139,10 @@ body {
   background-color: rgb(40, 78, 40);
 }
 
+.validation-note {
+  color: rgb(196, 0, 0);
+}
+
 /* ===== 통계 영역 ===== */
 .statics {
   align-items: stretch;
